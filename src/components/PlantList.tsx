@@ -1,12 +1,17 @@
-import { type Plant } from "../types";
+import React from "react";
+import type { Plant } from "../types";
 
-interface Props {
+type PlantListProps = {
   plants: Plant[];
   selectedId: number | null;
-  onSelect: (id: number) => void;
-}
+  onSelect: (plant: Plant) => void;
+};
 
-export default function PlantList({ plants, selectedId, onSelect }: Props) {
+const PlantList: React.FC<PlantListProps> = ({
+  plants,
+  selectedId,
+  onSelect,
+}) => {
   return (
     <ul className="list-group">
       {plants.map((p) => (
@@ -14,24 +19,25 @@ export default function PlantList({ plants, selectedId, onSelect }: Props) {
           key={p.id}
           className={
             "list-group-item d-flex justify-content-between align-items-center " +
-            (selectedId === p.id ? "active" : "")
+            (p.id === selectedId ? "active bg-success" : "")
           }
           style={{ cursor: "pointer" }}
-          onClick={() => onSelect(p.id)}
+          onClick={() => onSelect(p)}
         >
-          <div>
-            <strong>{p.name}</strong>
-            {p.scientific && (
-              <small className="text-muted ms-2">({p.scientific})</small>
-            )}
-          </div>
-
-          <div>
+            <div>
+            <h6 className="mb-0">{p.name}</h6>
+            <small className={p.id === selectedId ? "text-light" : "text-muted"}>
+              {p.scientificName}
+            </small>
+            </div>
+            <div className="text-end">
             <span className="badge bg-success me-1">{p.difficulty}</span>
-            {p.rarity && <span className="badge bg-info text-dark">{p.rarity}</span>}
-          </div>
+            <span className="badge bg-info">{p.rarity}</span>
+            </div>
         </li>
       ))}
     </ul>
   );
-}
+};
+
+export default PlantList;

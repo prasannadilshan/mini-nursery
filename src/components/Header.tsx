@@ -1,9 +1,10 @@
-export default function Header() {
+const Header = () => {
   return (
-    <header className="py-3 mb-4 border-bottom shadow-sm bg-white">
-      <div className="container">
-        <h1 className="m-0">🌱 Mini Plant Manager</h1>
+    <header className="border-bottom shadow-sm mb-3 bg-white">
+      <div className="container py-3">
+        <h1 className="h3 mb-0 text-center text-success fw-bold ">🌿Mini Plant Manager</h1>
       </div>
     </header>
   );
-}
+};
+export default Header;

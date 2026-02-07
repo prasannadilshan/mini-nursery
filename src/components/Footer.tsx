@@ -1,7 +1,10 @@
-export default function Footer() {
+const Footer = () => {
   return (
-    <footer className="text-center py-3 mt-4 bg-light" style={{ position: "relative" }}>
-      © 2024 Mini Nursery
+    <footer className="bg-light mt-4" style={{ position: "relative" }}>
+      <div className="container py-3 text-center small text-muted">
+        © 2024 Mini Nursery
+      </div>
     </footer>
   );
-}
+};
+export default Footer;

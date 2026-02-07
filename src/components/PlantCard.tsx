@@ -1,60 +1,62 @@
-import { type Plant } from "../types";
+import React from "react";
+import  {type Plant } from "../types";
 
-export default function PlantCard({ plant }: { plant: Plant }) {
-  if (!plant) return null;
+type PlantCardProps = {
+  plant: Plant | null;
+  onDelete: (id: number) => void;
+};
 
-  const lightIcons: Record<string, string> = {
-    Low: "🌑",
-    Medium: "💡",
-    Bright: "🔆"
-  };
+const PlantCard: React.FC<PlantCardProps> = ({ plant, onDelete }) => {
+  if (!plant) {
+    return (
+      <div className="alert alert-info">Select a plant to see details.</div>
+    );
+  }
 
-  const waterIcons: Record<string, string> = {
-    Low: "💧",
-    Moderate: "💧💧",
-    Frequent: "💧💧💧"
+  const handleView = () => {
+    alert(`Plant: ${plant.name}`);
   };
 
   return (
-    <div className="card shadow-sm">
-      <div className="card-body">
-        <div className="d-flex mb-2">
-          <h3 className="card-title flex-grow-1">
-            {plant.name}{" "}
-            <small className="text-muted">({plant.scientific})</small>
-          </h3>
-          <button className="btn btn-outline-primary me-0" >
-            View
-          </button>
-        </div>
-        <div className="d-flex">
-          <p className="card-text flex-grow-1 ">{plant.description}</p>
-          <button className="btn btn-outline-danger ms-1" >
-            Buy (UI-only)
-          </button>
-        </div>
+    <div className="card position-relative">
+      <div className="position-absolute top-0 end-0 p-2 d-block">
+        <button
+          className="btn btn-outline-primary d-block mb-2"
+          onClick={handleView}
+        >
+          View Details
+        </button>
+        <button
+          className="btn btn-outline-danger d-block"
+          onClick={() => onDelete(plant.id)}
+        >
+          Remove
+        </button>
+      </div>
+
+      <div className="card-body pt-4">
+        <h5 className="card-title">
+          {plant.name}{" "}
+          <small className="text-muted">({plant.scientificName})</small>
+        </h5>
+        <p className="card-text">{plant.description}</p>
 
         <div className="mb-2">
           <span className="badge bg-secondary me-2">{plant.difficulty}</span>
-          {plant.rarity && (
-            <span className="badge bg-warning text-dark">{plant.rarity}</span>
-          )}
+          <span className="badge bg-warning"> {plant.rarity}</span>
         </div>
 
-        <div className="d-flex">
-          <p className="mb-1 me-4">
-            <strong>Light</strong>
-            <div>
-              {lightIcons[plant.light]} {plant.light}
-            </div>
-          </p>
-
-          <p className="mb-3">
-            <strong>Water</strong> 
-            <div>{waterIcons[plant.water]} {plant.water}</div>
-          </p>
+        <div className="mb-3 d-flex">
+          <span className="me-3 ">
+            💡 Light<strong className="d-flex">{plant.light}</strong>
+          </span>
+          <span>
+            💧 Water <strong className="d-flex ">{plant.water}</strong>
+          </span>
         </div>
       </div>
     </div>
   );
-}
+};
+
+export default PlantCard;

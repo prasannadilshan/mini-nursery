@@ -13,7 +13,7 @@ const plants: Plant[] = [
   {
     id: 1,
     name: "Pilea peperomioides",
-    scientific: "Pilea peperomioides",
+    scientificName: "Pilea peperomioides",
     difficulty: "Easy",
     light: "Bright",
     water: "Moderate",
@@ -23,7 +23,7 @@ const plants: Plant[] = [
   {
     id: 2,
     name: "String of Hearts",
-    scientific: "Ceropegia woodii",
+    scientificName: "Ceropegia woodii",
     difficulty: "Medium",
     light: "Medium",
     water: "Low",
@@ -33,7 +33,7 @@ const plants: Plant[] = [
   {
     id: 3,
     name: "ZZ Plant",
-    scientific: "Zamioculcas zamiifolia",
+    scientificName: "Zamioculcas zamiifolia",
     difficulty: "Easy",
     light: "Low",
     water: "Low",

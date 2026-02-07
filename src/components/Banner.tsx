@@ -1,18 +1,17 @@
 import React from "react";
 
-interface BannerProps {
+type BannerProps = {
   children: React.ReactNode;
-}
+};
 
-export default function Banner({ children }: BannerProps) {
+const Banner: React.FC<BannerProps> = ({ children }) => {
   return (
-
-
-    <div className="container mt-4">
-      <div className="p-4 bg-light rounded shadow-sm">
+    <div className="container my-3">
+      <div className="p-4 rounded bg-light shadow-sm">
         {children}
       </div>
     </div>
   );
-}
+};
 
+export default Banner;
